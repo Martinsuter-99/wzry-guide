@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王者荣耀攻略站 · 峡谷梯度榜</title>
+<meta name="description" content="王者荣耀最新版本英雄梯度排行、出装推荐、铭文搭配攻略">
+<style>
+/* ============================================================
+   1. CSS RESET + CUSTOM PROPERTIES
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;line-height:1.6;color:var(--text-primary);background:var(--bg-primary);overflow-x:hidden;min-height:100vh}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font:inherit;color:inherit;border:none;outline:none;background:none}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #161625;
+  --bg-card-hover: #1e1e32;
+  --bg-modal-backdrop: rgba(0,0,0,0.75);
+  --bg-input: #1a1a28;
+
+  /* Accent - Role colors */
+  --accent-gold: #c8a85a;
+  --accent-gold-glow: rgba(200,168,90,0.35);
+  --accent-warrior: #e53935;
+  --accent-mage: #448aff;
+  --accent-assassin: #ab47bc;
+  --accent-marksman: #ff7043;
+  --accent-support: #66bb6a;
+
+  /* Tier colors */
+  --tier-0: #ff6d00;
+  --tier-0-bg: rgba(255,109,0,0.12);
+  --tier-0-border: rgba(255,109,0,0.4);
+  --tier-1: #7c4dff;
+  --tier-1-bg: rgba(124,77,255,0.10);
+  --tier-1-border: rgba(124,77,255,0.35);
+  --tier-2: #00bfa5;
+  --tier-2-bg: rgba(0,191,165,0.10);
+  --tier-2-border: rgba(0,191,165,0.35);
+
+  /* Text */
+  --text-primary: #e8e8ec;
+  --text-secondary: #9090a0;
+  --text-muted: #5a5a6e;
+
+  /* Borders & Effects */
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-card: rgba(255,255,255,0.08);
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-card-hover: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 20px var(--accent-gold-glow);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out: cubic-bezier(0.65,0,0.35,1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* ============================================================
+   2. LAYOUT
+   ============================================================ */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,168,90,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(68,138,255,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(171,71,188,0.04) 0%, transparent 70%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+}
+
+/* ---- Header ---- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-md) 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.header-logo {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--accent-gold), #e8d48e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-search {
+  position: relative;
+  flex: 1;
+  max-width: 360px;
+}
+
+.header-search input {
+  width: 100%;
+  padding: 10px 16px 10px 42px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+}
+.header-search input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(200,168,90,0.12);
+}
+.header-search input::placeholder { color: var(--text-muted); }
+
+.header-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.header-nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+}
+.header-nav a:hover,
+.header-nav a.active {
+  color: var(--accent-gold);
+  background: rgba(200,168,90,0.08);
+}
+
+/* ---- Hero Banner ---- */
+.hero-banner {
+  text-align: center;
+  padding: var(--space-4xl) 0 var(--space-3xl);
+}
+
+.hero-banner h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.03em;
+}
+
+.hero-banner h1 .gold { color: var(--accent-gold); }
+
+.hero-banner .subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.hero-banner .badge-patch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: rgba(200,168,90,0.1);
+  border: 1px solid rgba(200,168,90,0.2);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+/* ---- Filter Bar ---- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid transparent;
+  transition: all var(--duration-normal) var(--ease-out);
+  user-select: none;
+}
+.filter-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--border-card);
+}
+.filter-tab.active {
+  color: #fff;
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  box-shadow: 0 2px 12px rgba(200,168,90,0.3);
+}
+
+.filter-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ---- Tier Section ---- */
+.tier-section { margin-bottom: var(--space-4xl); }
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.tier-badge.t0 {
+  background: linear-gradient(135deg, #ff6d00, #ff9100);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255,109,0,0.35);
+}
+.tier-badge.t1 {
+  background: linear-gradient(135deg, #651fff, #7c4dff);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124,77,255,0.35);
+}
+.tier-badge.t2 {
+  background: linear-gradient(135deg, #00bfa5, #1de9b6);
+  color: #000;
+  box-shadow: 0 4px 16px rgba(0,191,165,0.35);
+}
+
+.tier-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ---- Hero Card Grid ---- */
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.hero-card {
+  position: relative;
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  overflow: hidden;
+  will-change: transform, box-shadow;
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.hero-card:hover {
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: var(--shadow-card-hover);
+}
+.hero-card:hover::before { opacity: 1; }
+
+.hero-card.tier-0::before {
+  background: radial-gradient(circle at 100% 0%, rgba(255,109,0,0.08) 0%, transparent 60%);
+}
+.hero-card.tier-1::before {
+  background: radial-gradient(circle at 100% 0%, rgba(124,77,255,0.08) 0%, transparent 60%);
+}
+.hero-card.tier-2::before {
+  background: radial-gradient(circle at 100% 0%, rgba(0,191,165,0.08) 0%, transparent 60%);
+}
+
+.hero-card-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.hero-card-avatar.warrior  { background: linear-gradient(135deg, rgba(229,57,53,0.2), rgba(229,57,53,0.05)); }
+.hero-card-avatar.mage     { background: linear-gradient(135deg, rgba(68,138,255,0.2), rgba(68,138,255,0.05)); }
+.hero-card-avatar.assassin { background: linear-gradient(135deg, rgba(171,71,188,0.2), rgba(171,71,188,0.05)); }
+.hero-card-avatar.marksman { background: linear-gradient(135deg, rgba(255,112,67,0.2), rgba(255,112,67,0.05)); }
+.hero-card-avatar.support  { background: linear-gradient(135deg, rgba(102,187,106,0.2), rgba(102,187,106,0.05)); }
+
+.hero-card-info { position: relative; z-index: 1; min-width: 0; }
+
+.hero-card-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hero-card-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+}
+
+.hero-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.hero-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-card-tag.tier-tag { color: #fff; }
+.hero-card-tag.tier-tag.t0 { background: rgba(255,109,0,0.25); }
+.hero-card-tag.tier-tag.t1 { background: rgba(124,77,255,0.25); }
+.hero-card-tag.tier-tag.t2 { background: rgba(0,191,165,0.20); color: #1de9b6; }
+
+.hero-card-tag.difficulty {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+}
+
+.hero-card-arrow {
+  position: absolute;
+  right: var(--space-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+  z-index: 1;
+}
+.hero-card:hover .hero-card-arrow {
+  opacity: 1;
+  transform: translateY(-50%) translateX(2px);
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5xl) var(--space-2xl);
+  text-align: center;
+  grid-column: 1 / -1;
+}
+.empty-state.visible { display: flex; }
+.empty-state-icon { font-size: 56px; margin-bottom: var(--space-lg); opacity: 0.5; }
+.empty-state-text { font-size: 16px; color: var(--text-secondary); }
+.empty-state-hint { font-size: 13px; color: var(--text-muted); margin-top: var(--space-sm); }
+
+/* ---- Footer ---- */
+.footer {
+  margin-top: auto;
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-text a { color: var(--accent-gold); }
+.footer-text a:hover { text-decoration: underline; }
+
+/* ============================================================
+   3. MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg-modal-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-normal) var(--ease-out), visibility var(--duration-normal);
+}
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  transform: translateY(12px) scale(0.97);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.modal-backdrop.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: sticky;
+  top: var(--space-md);
+  float: right;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.06);
+  font-size: 20px;
+  transition: background var(--duration-fast) var(--ease-out);
+  margin-right: var(--space-md);
+}
+.modal-close:hover { background: rgba(255,255,255,0.14); }
+
+.modal-hero-header {
+  display: flex;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) var(--space-2xl) var(--space-lg);
+  align-items: center;
+}
+
+.modal-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  flex-shrink: 0;
+}
+
+.modal-hero-info h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.modal-hero-info .modal-role { font-size: 13px; color: var(--text-secondary); display: flex; gap: var(--space-sm); align-items: center; }
+
+.modal-body { padding: 0 var(--space-2xl) var(--space-2xl); }
+
+.modal-section { margin-bottom: var(--space-2xl); }
+.modal-section:last-child { margin-bottom: 0; }
+.modal-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-md);
+}
+.skill-card {
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.skill-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.skill-card-name { font-size: 13px; font-weight: 700; }
+.skill-card-key { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-left: auto; }
+.skill-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+/* Build */
+.build-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.build-row:last-child { margin-bottom: 0; }
+
+.build-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 56px;
+  padding-top: 4px;
+}
+
+.build-items { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+.build-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.build-item.core {
+  background: rgba(255,152,0,0.12);
+  color: #ffb74d;
+  border: 1px solid rgba(255,152,0,0.2);
+}
+.build-item.situational {
+  background: rgba(68,138,255,0.10);
+  color: #64b5f6;
+  border: 1px solid rgba(68,138,255,0.15);
+}
+
+/* Runes */
+.rune-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.rune-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  background: rgba(171,71,188,0.10);
+  border: 1px solid rgba(171,71,188,0.18);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: #ce93d8;
+}
+
+/* Relations */
+.relation-row {
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+.relation-col { flex: 1; min-width: 120px; }
+.relation-col-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.relation-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.relation-tag {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+.relation-tag.counter { background: rgba(229,57,53,0.12); color: #ef5350; border: 1px solid rgba(229,57,53,0.18); }
+.relation-tag.synergy { background: rgba(102,187,106,0.12); color: #81c784; border: 1px solid rgba(102,187,106,0.18); }
+
+/* ============================================================
+   4. RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--space-lg); }
+  .header-inner { flex-wrap: wrap; gap: var(--space-md); }
+  .header-search { order: 3; max-width: 100%; flex: 100%; }
+  .header-nav a { padding: 6px 10px; font-size: 13px; }
+  .hero-banner { padding: var(--space-3xl) 0 var(--space-2xl); }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .modal-hero-header { flex-direction: column; text-align: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .filter-bar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .hero-card { padding: var(--space-md); gap: var(--space-md); }
+  .hero-card-avatar { width: 56px; height: 56px; font-size: 30px; }
+  .hero-card-name { font-size: 15px; }
+  .filter-tab { padding: 6px 14px; font-size: 13px; }
+  .modal { max-height: 90vh; border-radius: var(--radius-lg); }
+  .modal-body { padding: 0 var(--space-lg) var(--space-lg); }
+  .modal-hero-header { padding: var(--space-xl) var(--space-lg) var(--space-md); }
+}
+
+/* ============================================================
+   5. UTILITY & ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-card {
+  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+}
+.hero-card:nth-child(1)  { animation-delay: 0ms; }
+.hero-card:nth-child(2)  { animation-delay: 50ms; }
+.hero-card:nth-child(3)  { animation-delay: 100ms; }
+.hero-card:nth-child(4)  { animation-delay: 150ms; }
+.hero-card:nth-child(5)  { animation-delay: 200ms; }
+.hero-card:nth-child(6)  { animation-delay: 250ms; }
+.hero-card:nth-child(7)  { animation-delay: 100ms; }
+.hero-card:nth-child(8)  { animation-delay: 150ms; }
+.hero-card:nth-child(9)  { animation-delay: 200ms; }
+.hero-card:nth-child(10) { animation-delay: 250ms; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
+
+/* Prevent body scroll when modal open */
+body.modal-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="header-brand">
+      <span class="header-logo">⚔️</span>
+      <span class="header-title">峡谷攻略站</span>
+    </div>
+    <div class="header-search">
+      <span class="header-search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜索英雄名称…" autocomplete="off">
+    </div>
+    <nav class="header-nav">
+      <a href="#" class="active" data-nav="tier">梯度排行</a>
+      <a href="#" data-nav="build">出装推荐</a>
+      <a href="#" data-nav="tips">对线攻略</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main class="container">
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <h1>🏆 <span class="gold">峡谷</span>梯度排行榜</h1>
+    <p class="subtitle">
+      <span>S38 赛季 · 当前版本</span>
+      <span class="badge-patch">📋 2026-06-25 更新</span>
+    </p>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-role="all">全部</button>
+      <button class="filter-tab" data-role="warrior">⚔️ 战士</button>
+      <button class="filter-tab" data-role="mage">🔮 法师</button>
+      <button class="filter-tab" data-role="assassin">🗡️ 刺客</button>
+      <button class="filter-tab" data-role="marksman">🏹 射手</button>
+      <button class="filter-tab" data-role="support">🛡️ 辅助</button>
+    </div>
+    <span class="filter-count" id="filterCount">共 12 位英雄</span>
+  </div>
+
+  <!-- Tier Lists - rendered by JS -->
+  <div id="tierContainer"></div>
+
+  <!-- Empty State -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-state-icon">🔮</div>
+    <div class="empty-state-text">没有找到匹配的英雄</div>
+    <div class="empty-state-hint">试试其他关键词或切换位置筛选吧</div>
+  </div>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <p class="footer-text">
+    王者荣耀攻略站 MVP · 数据仅供参考 · 实际请以游戏内为准 ·
+    <a href="#">反馈建议</a>
+  </p>
+</footer>
+
+<!-- ============================================================
+     MODAL (hidden by default)
+     ============================================================ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="英雄详情">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+/* ============================================================
+   1. DATA LAYER
+   ============================================================ */
+const ROLE_LABELS = {
+  warrior:  '战士',
+  mage:     '法师',
+  assassin: '刺客',
+  marksman: '射手',
+  support:  '辅助',
+};
+
+const ROLE_COLORS = {
+  warrior:  'var(--accent-warrior)',
+  mage:     'var(--accent-mage)',
+  assassin: 'var(--accent-assassin)',
+  marksman: 'var(--accent-marksman)',
+  support:  'var(--accent-support)',
+};
+
+const TIER_LABELS = { 0: 'T0 · 版本答案', 1: 'T1 · 强势之选', 2: 'T2 · 可堪一用' };
+
+const heroes = [
+  // ===== T0 =====
+  {
+    id: 'diaochan', name: '貂蝉', role: 'mage', tier: 0, difficulty: 3,
+    avatar: '💃',
+    skills: [
+      { key: '被动', name: '语·花印', icon: '❄️', desc: '技能命中叠加花印，叠满4层触发真实伤害与减速' },
+      { key: '一技能', name: '落·红雨', icon: '🌸', desc: '向前挥出花球，来回造成两段法术伤害' },
+      { key: '二技能', name: '缘·心结', icon: '💨', desc: '瞬间位移并释放三枚花球，命中减少冷却' },
+      { key: '三技能', name: '绽·风华', icon: '✨', desc: '展开法阵，大幅缩减一二技能冷却时间' },
+    ],
+    builds: {
+      core: ['冷静之靴', '圣杯', '博学者之怒', '虚无法杖', '辉月', '贤者之书'],
+      situational: ['梦魇之牙', '炽热支配者', '噬神之书'],
+    },
+    runes: ['梦魇×10', '怜悯×10', '轮回×10'],
+    counters: ['盾山', '东皇太一'],
+    synergies: ['鬼谷子', '吕布', '张飞'],
+  },
+  {
+    id: 'lan', name: '澜', role: 'assassin', tier: 0, difficulty: 4,
+    avatar: '🌊',
+    skills: [
+      { key: '被动', name: '狩猎', icon: '🎯', desc: '对低血量目标造成额外真实伤害' },
+      { key: '一技能', name: '破浪', icon: '🌊', desc: '化为鲨鱼潜入地下加速移动，结束时跃出造成伤害' },
+      { key: '二技能', name: '断空', icon: '⚔️', desc: '旋转攻击标记目标，普攻可追击标记敌人并回血' },
+      { key: '三技能', name: '处决', icon: '💀', desc: '向前突刺，对路径敌人造成斩杀伤害' },
+    ],
+    builds: {
+      core: ['追击刀锋', '抵抗之靴', '暗影战斧', '反伤刺甲', '破军', '名刀·司命'],
+      situational: ['碎星锤', '宗师之力', '无尽战刃'],
+    },
+    runes: ['异变×10', '鹰眼×10', '隐匿×10'],
+    counters: ['东皇太一', '张良'],
+    synergies: ['鬼谷子', '孙膑', '瑶'],
+  },
+  {
+    id: 'lvbu', name: '吕布', role: 'warrior', tier: 0, difficulty: 2,
+    avatar: '🐎',
+    skills: [
+      { key: '被动', name: '饕餮血统', icon: '🩸', desc: '附魔方天画戟后普攻造成真实伤害并回复生命' },
+      { key: '一技能', name: '方天画斩', icon: '🗡️', desc: '横扫造成物理伤害，命中英雄附魔武器' },
+      { key: '二技能', name: '贪狼之握', icon: '🤚', desc: '吸取附近敌人魂灵，生成护盾并减速' },
+      { key: '三技能', name: '魔神降世', icon: '👹', desc: '跳跃至目标区域，击飞敌人并展开杀戮领域' },
+    ],
+    builds: {
+      core: ['抵抗之靴', '破军', '反伤刺甲', '无尽战刃', '名刀·司命', '碎星锤'],
+      situational: ['不祥征兆', '影刃', '纯净苍穹'],
+    },
+    runes: ['红月×10', '鹰眼×10', '隐匿×10'],
+    counters: ['芈月', '夏洛特'],
+    synergies: ['貂蝉', '甄姬', '鬼谷子'],
+  },
+  {
+    id: 'gongsunli', name: '公孙离', role: 'marksman', tier: 0, difficulty: 5,
+    avatar: '🏮',
+    skills: [
+      { key: '被动', name: '晚云落', icon: '🍁', desc: '普攻叠加枫叶印记，四层引爆法术伤害' },
+      { key: '一技能', name: '岑中归月', icon: '🌙', desc: '向指定方向位移，再次释放回到原点' },
+      { key: '二技能', name: '霜叶舞', icon: '🍂', desc: '旋转纸伞击落飞行物，造成两段伤害' },
+      { key: '三技能', name: '孤鹜断霞', icon: '🦅', desc: '击退前方敌人，纸伞旋转造成持续伤害' },
+    ],
+    builds: {
+      core: ['急速战靴', '末世', '无尽战刃', '破晓', '逐日之弓', '贤者的庇护'],
+      situational: ['泣血之刃', '影刃', '名刀·司命'],
+    },
+    runes: ['红月×10', '鹰眼×10', '狩猎×7 夺萃×3'],
+    counters: ['宫本武藏', '盾山'],
+    synergies: ['大乔', '太乙真人', '张飞'],
+  },
+  {
+    id: 'zhangfei', name: '张飞', role: 'support', tier: 0, difficulty: 2,
+    avatar: '🛡️',
+    skills: [
+      { key: '被动', name: '黑暗潜能', icon: '😤', desc: '积攒狂意值，满值可变身获得巨额护盾' },
+      { key: '一技能', name: '画地为牢', icon: '💫', desc: '挥扫丈八蛇矛击退周围敌人' },
+      { key: '二技能', name: '守护机关', icon: '🛡️', desc: '向指定位置跳跃，为范围内队友提供护盾' },
+      { key: '三技能', name: '狂兽血性', icon: '🦁', desc: '变身巨兽怒吼，击退并眩晕前方大范围敌人' },
+    ],
+    builds: {
+      core: ['近卫荣耀', '抵抗之靴', '不祥征兆', '魔女斗篷', '极寒风暴', '霸者重装'],
+      situational: ['救赎之翼', '反伤刺甲', '贤者的庇护'],
+    },
+    runes: ['宿命×10', '虚空×10', '调和×10'],
+    counters: ['马可波罗', '吕布'],
+    synergies: ['公孙离', '貂蝉', '澜'],
+  },
+
+  // ===== T1 =====
+  {
+    id: 'huamulan', name: '花木兰', role: 'warrior', tier: 1, difficulty: 4,
+    avatar: '⚔️',
+    skills: [
+      { key: '被动', name: '长城巡守者', icon: '🛡️', desc: '轻剑形态下叠加印记触发沉默，重剑形态下霸体免伤' },
+      { key: '一技能', name: '空裂斩 / 苍破斩', icon: '💥', desc: '轻剑突进 / 重剑蓄力挥砍' },
+      { key: '二技能', name: '旋舞之华 / 迅烈之华', icon: '🌀', desc: '轻剑投掷短剑 / 重剑四连推砍' },
+      { key: '三技能', name: '绽放刀锋', icon: '⚡', desc: '切换轻/重剑形态，重剑下提升攻击力' },
+    ],
+    builds: {
+      core: ['影忍之足', '暗影战斧', '反伤刺甲', '破军', '碎星锤', '名刀·司命'],
+      situational: ['不祥征兆', '宗师之力', '纯净苍穹'],
+    },
+    runes: ['异变×10', '鹰眼×10', '隐匿×10'],
+    counters: ['芈月', '狂铁'],
+    synergies: ['鬼谷子', '孙膑', '张飞'],
+  },
+  {
+    id: 'shiranui', name: '不知火舞', role: 'mage', tier: 1, difficulty: 4,
+    avatar: '🔥',
+    skills: [
+      { key: '被动', name: '忍蜂', icon: '🐝', desc: '释放技能后可翻滚，强化普攻击退敌人' },
+      { key: '一技能', name: '飞翔龙炎阵', icon: '🐉', desc: '向前突进踢飞敌人' },
+      { key: '二技能', name: '花蝶扇', icon: '🪭', desc: '投掷扇子造成伤害并降低法抗' },
+      { key: '三技能', name: '必杀·忍蜂', icon: '💥', desc: '向前推进连续造成多段法术伤害并击退' },
+    ],
+    builds: {
+      core: ['秘法之靴', '回响之杖', '博学者之怒', '虚无法杖', '辉月', '贤者之书'],
+      situational: ['梦魇之牙', '炽热支配者', '噬神之书'],
+    },
+    runes: ['梦魇×10', '心眼×10', '轮回×10'],
+    counters: ['盾山', '张良'],
+    synergies: ['鬼谷子', '吕布', '张飞'],
+  },
+  {
+    id: 'jing', name: '镜', role: 'assassin', tier: 1, difficulty: 5,
+    avatar: '🪞',
+    skills: [
+      { key: '被动', name: '铸镜', icon: '🪞', desc: '本体与镜像同时命中目标刷新技能冷却' },
+      { key: '一技能', name: '开锋', icon: '⚡', desc: '向前突进造成伤害并强化下次普攻' },
+      { key: '二技能', name: '裂空', icon: '💠', desc: '旋转攻击周围敌人并回复生命' },
+      { key: '三技能', name: '见影', icon: '🌀', desc: '创造镜像空间，本体可在镜像间穿梭' },
+    ],
+    builds: {
+      core: ['追击刀锋', '抵抗之靴', '暗影战斧', '宗师之力', '破军', '名刀·司命'],
+      situational: ['碎星锤', '反伤刺甲', '无尽战刃'],
+    },
+    runes: ['异变×10', '鹰眼×10', '隐匿×10'],
+    counters: ['东皇太一', '张良'],
+    synergies: ['瑶', '孙膑', '鬼谷子'],
+  },
+  {
+    id: 'makeboluo', name: '马可波罗', role: 'marksman', tier: 1, difficulty: 4,
+    avatar: '🔫',
+    skills: [
+      { key: '被动', name: '连锁反应', icon: '⛓️', desc: '普攻叠加破坏印记，叠满10层触发真实伤害' },
+      { key: '一技能', name: '华丽左轮', icon: '🔫', desc: '向前连续射击，可暴击并触发攻击特效' },
+      { key: '二技能', name: '漫游之枪', icon: '💨', desc: '向指定方向位移，被动感知附近敌人' },
+      { key: '三技能', name: '狂热弹幕', icon: '💥', desc: '旋转扫射周围所有敌人' },
+    ],
+    builds: {
+      core: ['急速战靴', '末世', '纯净苍穹', '破晓', '寒霜侵袭', '贤者的庇护'],
+      situational: ['影刃', '名刀·司命', '制裁之刃'],
+    },
+    runes: ['红月×10', '鹰眼×10', '狩猎×10'],
+    counters: ['宫本武藏', '盾山'],
+    synergies: ['瑶', '张飞', '太乙真人'],
+  },
+  {
+    id: 'taiyizhenren', name: '太乙真人', role: 'support', tier: 1, difficulty: 3,
+    avatar: '🧪',
+    skills: [
+      { key: '被动', name: '黄金闪闪', icon: '✨', desc: '附近兵线死亡时获得额外金币' },
+      { key: '一技能', name: '意外事故', icon: '💣', desc: '炼制药剂，蓄力后造成范围晕眩，命中英雄刷新CD' },
+      { key: '二技能', name: '第三只手', icon: '🤖', desc: '伸出触手将自己拉向目标，对敌人造成晕眩' },
+      { key: '三技能', name: '大变活人', icon: '🌟', desc: '召唤替身保护队友，队友死亡时原地复活' },
+    ],
+    builds: {
+      core: ['近卫荣耀', '抵抗之靴', '不祥征兆', '极寒风暴', '魔女斗篷', '霸者重装'],
+      situational: ['救赎之翼', '贤者的庇护', '奔狼纹章'],
+    },
+    runes: ['宿命×10', '虚空×10', '调和×10'],
+    counters: ['庄周', '狄仁杰'],
+    synergies: ['公孙离', '马可波罗', '貂蝉'],
+  },
+
+  // ===== T2 =====
+  {
+    id: 'guanyu', name: '关羽', role: 'warrior', tier: 2, difficulty: 5,
+    avatar: '🐴',
+    skills: [
+      { key: '被动', name: '一骑当千', icon: '🐎', desc: '持续移动进入冲锋姿态，强化普攻与技能' },
+      { key: '一技能', name: '单刀赴会', icon: '🔪', desc: '挥刀劈砍，冲锋姿态下击退敌人' },
+      { key: '二技能', name: '青龙偃月', icon: '🐉', desc: '解除控制并加速，冲锋姿态下向前跳跃踩踏' },
+      { key: '三技能', name: '刀锋铁骑', icon: '⚔️', desc: '召唤铁骑冲锋，大幅缩短进入冲锋姿态所需距离' },
+    ],
+    builds: {
+      core: ['抵抗之靴', '暗影战斧', '暴烈之甲', '破军', '碎星锤', '名刀·司命'],
+      situational: ['反伤刺甲', '不祥征兆', '宗师之力'],
+    },
+    runes: ['异变×10', '鹰眼×10', '隐匿×10'],
+    counters: ['夏洛特', '芈月', '东皇太一'],
+    synergies: ['孙膑', '鬼谷子', '张飞'],
+  },
+  {
+    id: 'wangzhaojun', name: '王昭君', role: 'mage', tier: 2, difficulty: 2,
+    avatar: '❄️',
+    skills: [
+      { key: '被动', name: '冰封之心', icon: '🛡️', desc: '脱离战斗获得寒冰护盾，破裂造成范围伤害减速' },
+      { key: '一技能', name: '凋零冰晶', icon: '🧊', desc: '指定位置降下冰晶造成伤害与减速' },
+      { key: '二技能', name: '禁锢寒霜', icon: '⛓️', desc: '短暂延迟后冰冻范围内敌人' },
+      { key: '三技能', name: '凛冬已至', icon: '🌨️', desc: '召唤暴风雪，大范围持续伤害并减速' },
+    ],
+    builds: {
+      core: ['秘法之靴', '回响之杖', '博学者之怒', '虚无法杖', '辉月', '贤者之书'],
+      situational: ['梦魇之牙', '痛苦面具', '凝冰之息'],
+    },
+    runes: ['梦魇×10', '心眼×10', '狩猎×10'],
+    counters: ['兰陵王', '澜'],
+    synergies: ['吕布', '张飞', '鬼谷子'],
+  },
+];
+
+/* ============================================================
+   2. STATE
+   ============================================================ */
+let activeRole = 'all';
+let searchQuery = '';
+
+/* ============================================================
+   3. RENDER FUNCTIONS
+   ============================================================ */
+function getFilteredHeroes() {
+  return heroes.filter(h => {
+    const roleMatch = activeRole === 'all' || h.role === activeRole;
+    const searchMatch = !searchQuery || h.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return roleMatch && searchMatch;
+  });
+}
+
+function groupByTier(heroList) {
+  const groups = { 0: [], 1: [], 2: [] };
+  heroList.forEach(h => groups[h.tier].push(h));
+  return groups;
+}
+
+function renderStars(n) {
+  return '⭐'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+function renderHeroCard(h) {
+  const tierClass = `tier-${h.tier}`;
+  const tierTagClass = `tier-tag t${h.tier}`;
+  return `
+    <article class="hero-card ${tierClass}" data-hero-id="${h.id}" onclick="openModal('${h.id}')">
+      <div class="hero-card-avatar ${h.role}">${h.avatar}</div>
+      <div class="hero-card-info">
+        <h3 class="hero-card-name">${h.name}</h3>
+        <p class="hero-card-role">${ROLE_LABELS[h.role]} · ${renderStars(h.difficulty)}</p>
+        <div class="hero-card-meta">
+          <span class="hero-card-tag ${tierTagClass}">T${h.tier}</span>
+          <span class="hero-card-tag difficulty">难度 ${h.difficulty}/5</span>
+        </div>
+      </div>
+      <span class="hero-card-arrow">→</span>
+    </article>
+  `;
+}
+
+function renderTierList() {
+  const container = document.getElementById('tierContainer');
+  const emptyState = document.getElementById('emptyState');
+  const filtered = getFilteredHeroes();
+  const countEl = document.getElementById('filterCount');
+
+  // Update count
+  countEl.textContent = `共 ${filtered.length} 位英雄`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    emptyState.classList.add('visible');
+    return;
+  }
+
+  emptyState.classList.remove('visible');
+
+  const groups = groupByTier(filtered);
+  let html = '';
+
+  [0, 1, 2].forEach(tier => {
+    const list = groups[tier];
+    if (list.length === 0) return;
+    html += `
+      <section class="tier-section">
+        <div class="tier-header">
+          <span class="tier-badge t${tier}">T${tier}</span>
+          <span class="tier-label">${TIER_LABELS[tier]}</span>
+          <span style="color:var(--text-muted);font-size:13px;">${list.length} 位</span>
+        </div>
+        <div class="hero-grid">
+          ${list.map(renderHeroCard).join('')}
+        </div>
+      </section>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+/* ============================================================
+   4. MODAL
+   ============================================================ */
+function openModal(heroId) {
+  const hero = heroes.find(h => h.id === heroId);
+  if (!hero) return;
+
+  const roleColor = ROLE_COLORS[hero.role];
+  const tierClass = `t${hero.tier}`;
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-hero-header">
+      <div class="modal-avatar ${hero.role}">${hero.avatar}</div>
+      <div class="modal-hero-info">
+        <h2>${hero.name}</h2>
+        <div class="modal-role">
+          <span style="color:${roleColor};font-weight:700;">${ROLE_LABELS[hero.role]}</span>
+          <span class="hero-card-tag tier-tag ${tierClass}">T${hero.tier}</span>
+          <span>难度 ${renderStars(hero.difficulty)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <!-- Skills -->
+      <div class="modal-section">
+        <h4 class="modal-section-title">✨ 技能介绍</h4>
+        <div class="skills-grid">
+          ${hero.skills.map(s => `
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">${s.icon}</span>
+                <span class="skill-card-name">${s.name}</span>
+                <span class="skill-card-key">${s.key}</span>
+              </div>
+              <p class="skill-card-desc">${s.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Build -->
+      <div class="modal-section">
+        <h4 class="modal-section-title">⚔️ 推荐出装</h4>
+        <div class="build-row">
+          <span class="build-label">核心装</span>
+          <div class="build-items">
+            ${hero.builds.core.map(item => `<span class="build-item core">${item}</span>`).join('')}
+          </div>
+        </div>
+        <div class="build-row">
+          <span class="build-label">情境装</span>
+          <div class="build-items">
+            ${hero.builds.situational.map(item => `<span class="build-item situational">${item}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Runes -->
+      <div class="modal-section">
+        <h4 class="modal-section-title">📜 推荐铭文</h4>
+        <div class="rune-list">
+          ${hero.runes.map(r => `<span class="rune-item">🔷 ${r}</span>`).join('')}
+        </div>
+      </div>
+
+      <!-- Relations -->
+      <div class="modal-section">
+        <h4 class="modal-section-title">⚡ 克制关系</h4>
+        <div class="relation-row">
+          <div class="relation-col">
+            <div class="relation-col-label">⚠️ 被克制</div>
+            <div class="relation-tags">
+              ${hero.counters.map(c => `<span class="relation-tag counter">${c}</span>`).join('')}
+            </div>
+          </div>
+          <div class="relation-col">
+            <div class="relation-col-label">🤝 最佳搭档</div>
+            <div class="relation-tags">
+              ${hero.synergies.map(s => `<span class="relation-tag synergy">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.classList.add('modal-open');
+  document.getElementById('modal').scrollTop = 0;
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+/* ============================================================
+   5. EVENT HANDLERS
+   ============================================================ */
+// Filter tabs
+document.getElementById('filterTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.filter-tab');
+  if (!tab) return;
+
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  activeRole = tab.dataset.role;
+  renderTierList();
+});
+
+// Search
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    renderTierList();
+  }, 200);
+});
+
+// Modal close
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+// Keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+  // Cmd/Ctrl + K to focus search
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+/* ============================================================
+   6. INIT
+   ============================================================ */
+renderTierList();
+</script>
+
+</body>
+</html>
